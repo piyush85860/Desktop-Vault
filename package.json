@@ -1,0 +1,15 @@
+﻿{
+  "name": "desktop-locker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Encrypted vault desktop application for Windows",
+  "workspaces": [
+    "apps/desktop",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @desktop-locker/desktop run dev",
+    "build": "npm --workspace @desktop-locker/desktop run build",
+    "typecheck": "npm --workspace @desktop-locker/desktop run typecheck"
+  }
+}

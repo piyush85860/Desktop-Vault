@@ -1,0 +1,57 @@
+﻿# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+.npm/
+
+# Build output
+/dist/
+/out/
+/release/
+/coverage/
+/build/
+/build-*/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local vault/database data (never commit user vault contents)
+/data/
+/local-data/
+*.db-wal
+*.db-shm
+
+# Logs and temporary files
+*.log
+*.tmp
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+
+# Visual Studio / MSVC
+.vs/
+*.VC.db
+*.VC.VC.opendb
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+
+# Windows packaging output
+*.msi
+*.msix
+*.appx
+
+# Local agent handoff notes (keep out of the project repository)
+AGENT.md
+agent.md
