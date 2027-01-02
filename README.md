@@ -1,25 +1,25 @@
 ﻿# Desktop Locker
 
-Desktop Locker is a Windows desktop application for encrypted vault storage, an in-app file explorer, and a WinFsp-backed virtual drive. This repository is the initial project scaffold based on `C:\Users\Asus\Documents\locker plan.txt`.
+Desktop Locker is a Windows desktop application for encrypted vault storage, an in-app file explorer, and a WinFsp-backed virtual drive. This repository currently contains a browser preview of the explorer UI; encrypted storage is not connected.
+
+## Run the UI preview
+
+1. Install Node.js 22.12 or newer.
+2. From the repository root, run `npm.cmd install`.
+3. Run `npm.cmd run dev` to open the preview at `http://127.0.0.1:5173/`.
+
+The Electron development command is `npm.cmd run dev:desktop`. The native Electron runtime must be installed for it to launch.
+
+## Explorer preview features
+
+The sample workspace includes multiple vaults and tabs, breadcrumbs, search, list/grid views, sorting, type filters, favorites, recent items, item properties, metadata creation and rename, Trash/restore, copy/cut/paste, drag-and-drop moves, and metadata-only import. Export explains why real files are not available yet.
+
+**Preview data is not encrypted.** The UI saves sample metadata to browser local storage and does not read or store imported file contents. Do not use this preview to protect real data.
 
 ## Repository layout
 
-- `apps/desktop` — Electron main/preload process and React + TypeScript renderer.
-- `backend` — C++ core, split by authentication, cryptography, storage, vault, filesystem, and import/export responsibilities.
-- `packages/shared` — shared TypeScript contracts and types.
-- `docs` — architecture, threat model, and development notes.
-- `scripts` — local developer and packaging helpers.
-- `installer` — future Windows installer configuration.
-
-## Development status
-
-This is a structure-only starting point. Security-sensitive behavior, storage formats, IPC contracts, and WinFsp integration must be designed and reviewed before implementation. See [docs/development-roadmap.md](docs/development-roadmap.md) for the planned phases.
-
-## Planned stack
-
-Electron, React, TypeScript, Tailwind CSS, C++20, WinFsp, libsodium, Argon2id, and SQLite. Exact dependency versions and native build requirements will be selected when the corresponding phase begins.
-
-## Getting started
-
-The scaffold does not yet contain runnable application code. The next milestone is to settle the build toolchain and create the first minimal Electron/React shell plus a CMake-based C++ backend skeleton.
-
+- `apps/desktop` — Electron main/preload, React + TypeScript renderer, and browser preview config.
+- `backend` — C++ core scaffold with an initial VEK key-protection module. It is not compiled or connected to vault storage yet.
+- `packages/shared` — shared TypeScript contracts.
+- `docs` — architecture, threat model, and development roadmap.
+- `scripts` and `installer` — future developer and Windows packaging work.
